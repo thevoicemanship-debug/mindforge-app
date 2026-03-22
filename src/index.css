@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Questrial&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 35 30% 97%;
+    --foreground: 25 20% 15%;
+
+    --card: 35 25% 95%;
+    --card-foreground: 25 20% 15%;
+
+    --popover: 35 30% 97%;
+    --popover-foreground: 25 20% 15%;
+
+    --primary: 30 80% 55%;
+    --primary-foreground: 35 30% 97%;
+
+    --secondary: 145 25% 60%;
+    --secondary-foreground: 145 30% 15%;
+
+    --muted: 35 15% 90%;
+    --muted-foreground: 25 10% 45%;
+
+    --accent: 10 70% 60%;
+    --accent-foreground: 10 70% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 85%;
+    --input: 30 15% 85%;
+    --ring: 30 80% 55%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 35 25% 95%;
+    --sidebar-foreground: 25 20% 15%;
+    --sidebar-primary: 30 80% 55%;
+    --sidebar-primary-foreground: 35 30% 97%;
+    --sidebar-accent: 35 15% 90%;
+    --sidebar-accent-foreground: 25 20% 15%;
+    --sidebar-border: 30 15% 85%;
+    --sidebar-ring: 30 80% 55%;
+
+    /* Custom tokens */
+    --warm-glow: 38 90% 62%;
+    --sage: 145 25% 60%;
+    --sage-light: 145 20% 90%;
+    --coral: 10 70% 60%;
+    --coral-light: 10 60% 92%;
+    --lavender: 260 40% 65%;
+    --lavender-light: 260 30% 92%;
+    --sky: 200 60% 55%;
+    --sky-light: 200 50% 90%;
+    --cream: 35 30% 97%;
+    --cream-dark: 35 20% 88%;
+
+    --gradient-warm: linear-gradient(135deg, hsl(30 80% 55%), hsl(38 90% 62%));
+    --gradient-sage: linear-gradient(135deg, hsl(145 25% 55%), hsl(145 30% 65%));
+    --gradient-coral: linear-gradient(135deg, hsl(10 70% 55%), hsl(10 60% 65%));
+    --gradient-lavender: linear-gradient(135deg, hsl(260 40% 60%), hsl(260 35% 70%));
+    --gradient-sky: linear-gradient(135deg, hsl(200 60% 50%), hsl(200 55% 60%));
+
+    --shadow-warm: 0 8px 32px -8px hsl(30 80% 55% / 0.25);
+    --shadow-soft: 0 4px 20px -4px hsl(25 20% 15% / 0.08);
+    --shadow-glow: 0 0 24px hsl(30 80% 55% / 0.2);
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Questrial', sans-serif;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 35 20% 90%;
+
+    --card: 220 18% 14%;
+    --card-foreground: 35 20% 90%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 35 20% 90%;
+
+    --primary: 30 80% 55%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 145 20% 35%;
+    --secondary-foreground: 145 20% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 10 50% 40%;
+    --accent-foreground: 10 50% 95%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 12% 22%;
+    --input: 220 12% 22%;
+    --ring: 30 80% 55%;
+
+    --sidebar-background: 220 18% 14%;
+    --sidebar-foreground: 35 20% 90%;
+    --sidebar-primary: 30 80% 55%;
+    --sidebar-primary-foreground: 220 20% 10%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 35 20% 90%;
+    --sidebar-border: 220 12% 22%;
+    --sidebar-ring: 30 80% 55%;
+
+    --warm-glow: 38 80% 50%;
+    --sage: 145 20% 45%;
+    --sage-light: 145 15% 22%;
+    --coral: 10 55% 50%;
+    --coral-light: 10 40% 20%;
+    --lavender: 260 30% 55%;
+    --lavender-light: 260 20% 22%;
+    --sky: 200 50% 45%;
+    --sky-light: 200 40% 20%;
+    --cream: 220 20% 10%;
+    --cream-dark: 220 15% 16%;
+
+    --gradient-warm: linear-gradient(135deg, hsl(30 80% 50%), hsl(38 80% 55%));
+    --gradient-sage: linear-gradient(135deg, hsl(145 20% 40%), hsl(145 25% 50%));
+    --gradient-coral: linear-gradient(135deg, hsl(10 55% 45%), hsl(10 45% 55%));
+    --gradient-lavender: linear-gradient(135deg, hsl(260 30% 50%), hsl(260 25% 60%));
+    --gradient-sky: linear-gradient(135deg, hsl(200 50% 40%), hsl(200 45% 50%));
+
+    --shadow-warm: 0 8px 32px -8px hsl(30 80% 50% / 0.3);
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 24px hsl(30 80% 50% / 0.25);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+  .gradient-sage {
+    background: var(--gradient-sage);
+  }
+  .gradient-coral {
+    background: var(--gradient-coral);
+  }
+  .gradient-lavender {
+    background: var(--gradient-lavender);
+  }
+  .gradient-sky {
+    background: var(--gradient-sky);
+  }
+  .shadow-warm {
+    box-shadow: var(--shadow-warm);
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .text-gradient-warm {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Safe area insets for iOS notch/home bar */
+html {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
